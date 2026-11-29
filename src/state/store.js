@@ -23,6 +23,7 @@ export const defaultSettings = () => ({
   theme: 'auto',
   modules: { rent: true, work: true, goals: false, assets: false, accounts: true },
   workEarnedMode: 'accrued',
+  statsV: 2, // v2: статистика рахує роботу за місяцем роботи (див. mergeSettings)
   overview: { kind: 'month', anchor: toISO(today()) },
   workView: 'calendar',
   clientSort: 'urgency',
@@ -162,13 +163,17 @@ export function loadSettings() {
 }
 
 export function mergeSettings(base, s) {
-  return {
+  const out = {
     ...base,
     ...s,
     modules: { ...base.modules, ...(s.modules || {}) },
     overview: { ...base.overview, ...(s.overview || {}) },
     rates: { ...base.rates, ...(s.rates || {}) },
   }
+  // Заробіток з роботи в статистиці — за місяцем, коли її внесено, а не за датою виплати.
+  // Старі налаштування (з v3 переїхало «Виплачене») переводимо один раз; свідомий вибір після цього лишається.
+  if (!(s.statsV >= 2)) { out.workEarnedMode = 'accrued'; out.statsV = 2 }
+  return out
 }
 
 export async function pullCloudSettings() {

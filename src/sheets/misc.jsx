@@ -121,8 +121,8 @@ export function SettingsSheet({ sheetId, closing }) {
       {s.modules.work && (
         <>
           <div className="label" style={{ margin: '22px 2px 10px' }}>Дохід від роботи у звітах</div>
-          <Segmented value={s.workEarnedMode} onChange={setWorkMode} options={[{ value: 'accrued', label: 'Нараховане' }, { value: 'paid', label: 'Виплачене' }]} />
-          <div className="faint" style={{ fontSize: 12.5, margin: '8px 2px 0' }}>{s.workEarnedMode === 'paid' ? 'Рахуємо за датою виплати (аванси й фактичні), підробітки одразу' : 'Рахуємо за датою роботи, незалежно від виплат'}</div>
+          <Segmented value={s.workEarnedMode} onChange={setWorkMode} options={[{ value: 'accrued', label: 'За місяцем роботи' }, { value: 'paid', label: 'За датою виплати' }]} />
+          <div className="faint" style={{ fontSize: 12.5, margin: '8px 2px 0' }}>{s.workEarnedMode === 'paid' ? 'Заробіток з роботи потрапляє в місяць, коли прийшла виплата (аванси й фактичні), підробітки — одразу' : 'Заробіток з роботи потрапляє в місяць, за який внесено години й підробітки, — незалежно від того, коли заплатили'}</div>
         </>
       )}
 
