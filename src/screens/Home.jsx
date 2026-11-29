@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react'
 import { useDerived, useStore } from '../state/store.js'
 import { openSheet, setTab } from '../state/ui.js'
-import { setOverview, setWorkMode } from '../state/actions.js'
+import { setOverview } from '../state/actions.js'
 import { useMoney, Money } from '../ui/money.jsx'
 import { Icon } from '../ui/icons.jsx'
 import { Avatar, Ring, Section, Segmented, Skeleton, Bar, Empty } from '../ui/kit.jsx'
@@ -256,9 +256,6 @@ function ReportSection({ d, settings }) {
             <div className="label">Залишок</div>
             <div className={'display num ' + (s.net >= 0 ? '' : 'neg')} style={{ fontSize: 34, marginTop: 6 }}><Money usd={s.net} sign="always" /></div>
           </div>
-          {modules.work && (
-            <Segmented small value={mode} onChange={setWorkMode} options={[{ value: 'accrued', label: 'Нараховане' }, { value: 'paid', label: 'Виплачене' }]} />
-          )}
         </div>
         <div className="grid-2" style={{ marginTop: 14 }}>
           <div className="kpi" style={{ background: 'var(--pos-soft)', borderColor: 'transparent' }}>
